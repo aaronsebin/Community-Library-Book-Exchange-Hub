@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Available Books</h1>
+
+<div class="books">
+    {% for book in books %}
+        <div class="card">
+            <h3>{{ book.title }}</h3>
+            <p>Author: {{ book.author }}</p>
+            <p>ISBN: {{ book.isbn }}</p>
+
+            <p>Status:
+                {% if book.status == 'Available' %}
+                    <span class="available">Available</span>
+                {% else %}
+                    <span class="unavailable">{{ book.status }}</span>
+                {% endif %}
+            </p>
+
+            <a href="{% url 'detail' book.pk %}">View Details</a>
+        </div>
+    {% empty %}
+        <p>No books available. Add the first book!</p>
+    {% endfor %}
+</div>
+
+<div class="pagination">
+    {% if books.has_previous %}
+        <a href="?page={{ books.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    Page {{ books.number }} of {{ books.paginator.num_pages }}
+
+    {% if books.has_next %}
+        <a href="?page={{ books.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+
+{% endblock %}

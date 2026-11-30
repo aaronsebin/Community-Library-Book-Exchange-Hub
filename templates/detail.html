@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ book.title }}</h1>
+
+<p>Author: {{ book.author }}</p>
+<p>ISBN: {{ book.isbn }}</p>
+<p>Edition: {{ book.edition }}</p>
+<p>Copies: {{ book.copies }}</p>
+<p>Description: {{ book.description }}</p>
+<p>Status: {{ book.status }}</p>
+<p>Owner: {{ book.owner.username }}</p>
+
+{% if user == book.owner %}
+    <a href="{% url 'edit_book' book.pk %}">Edit</a>
+    <a href="{% url 'delete_book' book.pk %}">Delete</a>
+{% elif user.is_authenticated %}
+    <a href="{% url 'borrow' book.pk %}">Borrow / Inquire</a>
+{% else %}
+    <a href="{% url 'login' %}">Login to request</a>
+{% endif %}
+
+{% endblock %}

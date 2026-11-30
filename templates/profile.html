@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>My Profile</h1>
+
+{% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" width="120" alt="Profile picture">
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Update Profile</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Book Form</h1>
+
+<form method="POST" id="bookForm">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Book</button>
+</form>
+
+<script>
+document.getElementById('bookForm').addEventListener('submit', function(e) {
+    let title = document.getElementById('id_title').value.trim();
+    let author = document.getElementById('id_author').value.trim();
+
+    if (!title || !author) {
+        alert('Title and author are required!');
+        e.preventDefault();
+    }
+});
+</script>
+
+{% endblock %}
