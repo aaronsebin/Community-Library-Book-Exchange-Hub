@@ -1,17 +1,44 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 
-<h1>Available Books</h1>
+<section class="hero">
+    <h1>Discover Books. Share Knowledge.</h1>
 
-<div class="books">
-    {% for book in books %}
+    <p>
+        Your community library for sharing academic books,
+        discovering new resources and connecting with fellow students.
+    </p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'add_book' %}">+ List Your Book</a>
+    {% else %}
+        <a href="{% url 'signup' %}">Join Our Community</a>
+    {% endif %}
+</section>
+
+<section>
+    <h1>Explore Our Collection</h1>
+    <p>Find academic books and reference materials shared by residents.</p>
+
+    <div class="books">
+
+        {% for book in books %}
+
         <div class="card">
+
             <h3>{{ book.title }}</h3>
-            <p>Author: {{ book.author }}</p>
+
+            <p>By {{ book.author }}</p>
+
             <p>ISBN: {{ book.isbn }}</p>
 
-            <p>Status:
+            <p>Edition: {{ book.edition }}</p>
+
+            <p>Copies: {{ book.copies }}</p>
+
+            <p>
                 {% if book.status == 'Available' %}
                     <span class="available">Available</span>
                 {% else %}
@@ -19,23 +46,33 @@
                 {% endif %}
             </p>
 
-            <a href="{% url 'detail' book.pk %}">View Details</a>
+            <a href="{% url 'detail' book.pk %}">
+                View Details →
+            </a>
+
         </div>
-    {% empty %}
-        <p>No books available. Add the first book!</p>
-    {% endfor %}
-</div>
 
-<div class="pagination">
-    {% if books.has_previous %}
-        <a href="?page={{ books.previous_page_number }}">Previous</a>
-    {% endif %}
+        {% empty %}
 
-    Page {{ books.number }} of {{ books.paginator.num_pages }}
+        <p>No books available yet. Be the first to share a book!</p>
 
-    {% if books.has_next %}
-        <a href="?page={{ books.next_page_number }}">Next</a>
-    {% endif %}
-</div>
+        {% endfor %}
+
+    </div>
+
+    <div class="pagination">
+
+        {% if books.has_previous %}
+            <a href="?page={{ books.previous_page_number }}">Previous</a>
+        {% endif %}
+
+        <span>Page {{ books.number }} of {{ books.paginator.num_pages }}</span>
+
+        {% if books.has_next %}
+            <a href="?page={{ books.next_page_number }}">Next</a>
+        {% endif %}
+
+    </div>
+</section>
 
 {% endblock %}
